@@ -1,0 +1,152 @@
+Using asymmetric safety-focused class weights:
+  Strategy: Heavily penalize missing dangerous situations
+  Safe (class 0): 0.74 (base: 0.74 × 1.0)
+  Warning (class 1): 2.18 (base: 1.09 × 2.0)
+  Critical (class 2): 5.49 (base: 1.37 × 4.0)
+
+============================================================
+  Evaluation Results - Training Set
+============================================================
+
+Overall Accuracy: 1.0000
+
+------------------------------------------------------------
+Classification Report:
+------------------------------------------------------------
+              precision    recall  f1-score   support
+
+        Safe       1.00      1.00      1.00       434
+     Warning       1.00      1.00      1.00       295
+    Critical       1.00      1.00      1.00       234
+
+    accuracy                           1.00       963
+   macro avg       1.00      1.00      1.00       963
+weighted avg       1.00      1.00      1.00       963
+
+
+Weighted F1 Score: 1.0000
+Macro F1 Score: 1.0000
+
+------------------------------------------------------------
+Miss Rates (False Negative Rate):
+------------------------------------------------------------
+Safe        : 0.0000 (0.00%)
+Warning     : 0.0000 (0.00%)
+Critical    : 0.0000 (0.00%)
+[Parallel(n_jobs=32)]: Using backend ThreadingBackend with 32 concurrent workers.
+[Parallel(n_jobs=32)]: Done 136 tasks      | elapsed:    0.0s
+[Parallel(n_jobs=32)]: Done 300 out of 300 | elapsed:    0.0s finished
+[Parallel(n_jobs=32)]: Using backend ThreadingBackend with 32 concurrent workers.
+[Parallel(n_jobs=32)]: Done 136 tasks      | elapsed:    0.0s
+[Parallel(n_jobs=32)]: Done 300 out of 300 | elapsed:    0.1s finished
+
+============================================================
+  Evaluation Results - Validation Set
+============================================================
+
+Overall Accuracy: 0.8435
+
+------------------------------------------------------------
+Classification Report:
+------------------------------------------------------------
+              precision    recall  f1-score   support
+
+        Safe       1.00      0.81      0.90        97
+     Warning       0.50      0.87      0.63        23
+    Critical       0.89      0.93      0.91        27
+
+    accuracy                           0.84       147
+   macro avg       0.80      0.87      0.81       147
+weighted avg       0.90      0.84      0.86       147
+
+
+Weighted F1 Score: 0.8587
+Macro F1 Score: 0.8139
+
+------------------------------------------------------------
+Miss Rates (False Negative Rate):
+------------------------------------------------------------
+Safe        : 0.1856 (18.56%)
+Warning     : 0.1304 (13.04%)
+Critical    : 0.0741 (7.41%)
+
+============================================================
+  Overfitting Analysis: Train vs Validation
+============================================================
+
+Accuracy:
+  Training:   1.0000 (100.00%)
+  Validation: 0.8435 (84.35%)
+  Gap:        0.1565 (15.65%)
+  ⚠️  WARNING: Significant overfitting detected (gap > 10%)
+
+Weighted F1 Score:
+  Training:   1.0000
+  Validation: 0.8587
+  Gap:        0.1413
+
+------------------------------------------------------------
+Per-Class F1 Comparison:
+------------------------------------------------------------
+Class        Train F1     Val F1       Gap         
+------------------------------------------------------------
+Safe         1.0000       0.8977       0.1023      
+Warning      1.0000       0.6349       0.3651      
+Critical     1.0000       0.9091       0.0909      
+============================================================
+
+[Parallel(n_jobs=32)]: Using backend ThreadingBackend with 32 concurrent workers.
+[Parallel(n_jobs=32)]: Done 136 tasks      | elapsed:    0.0s
+[Parallel(n_jobs=32)]: Done 300 out of 300 | elapsed:    0.0s finished
+[Parallel(n_jobs=32)]: Using backend ThreadingBackend with 32 concurrent workers.
+[Parallel(n_jobs=32)]: Done 136 tasks      | elapsed:    0.0s
+[Parallel(n_jobs=32)]: Done 300 out of 300 | elapsed:    0.0s finished
+
+============================================================
+  Evaluation Results - Test Set
+============================================================
+
+Overall Accuracy: 0.7789
+
+------------------------------------------------------------
+Classification Report:
+------------------------------------------------------------
+              precision    recall  f1-score   support
+
+        Safe       0.98      0.71      0.82        58
+     Warning       0.46      0.89      0.60        18
+    Critical       0.94      0.89      0.92        19
+
+    accuracy                           0.78        95
+   macro avg       0.79      0.83      0.78        95
+weighted avg       0.87      0.78      0.80        95
+
+
+Weighted F1 Score: 0.7988
+Macro F1 Score: 0.7809
+
+------------------------------------------------------------
+Miss Rates (False Negative Rate):
+------------------------------------------------------------
+Safe        : 0.2931 (29.31%)
+Warning     : 0.1111 (11.11%)
+Critical    : 0.1053 (10.53%)
+
+================================================================================
+STEP 6: Generating Visualizations
+================================================================================
+Saved confusion matrix to results/figures/rf_confusion_matrix.png
+Saved confusion matrix to results/figures/rf_confusion_matrix_normalized.png
+Saved feature importance plot to results/figures/rf_feature_importance.png
+Saved class distribution to results/figures/rf_class_distribution_all.png
+Saved class distribution to results/figures/rf_class_distribution_test.png
+
+================================================================================
+STEP 7: Saving Results
+================================================================================
+
+Saved evaluation results to results/evaluation_results.json
+
+================================================================================
+  Training Complete!
+================================================================================

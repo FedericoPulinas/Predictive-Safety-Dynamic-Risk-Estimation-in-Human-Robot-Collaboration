@@ -1,0 +1,144 @@
+Processing coexistence:
+  Three-module risk labeling complete:
+    Safe: 1803 (88.3%)
+    Warning: 218 (10.7%)
+    Critical: 20 (1.0%)
+
+Processing coexistence_danger:
+  Three-module risk labeling complete:
+    Safe: 1310 (80.6%)
+    Warning: 284 (17.5%)
+    Critical: 31 (1.9%)
+
+Processing collaboration:
+  Three-module risk labeling complete:
+    Safe: 1731 (61.0%)
+    Warning: 772 (27.2%)
+    Critical: 336 (11.8%)
+
+Processing collaboration_danger:
+  Three-module risk labeling complete:
+    Safe: 1601 (71.8%)
+    Warning: 451 (20.2%)
+    Critical: 177 (7.9%)
+
+Processing handover:
+  Three-module risk labeling complete:
+    Safe: 1025 (62.7%)
+    Warning: 360 (22.0%)
+    Critical: 251 (15.3%)
+
+Processing handover_danger:
+  Three-module risk labeling complete:
+    Safe: 1020 (70.3%)
+    Warning: 231 (15.9%)
+    Critical: 199 (13.7%)
+
+STEP 2: Feature Extraction with Sliding Windows
+Window configuration:
+  Window size: 1.0s (30 samples)
+  Overlap: 50.0% (15 samples)
+  Stride: 15 samples
+
+Processing scenario: coexistence
+Created 135 windows from 2041 samples
+Extracted 224 features per window
+
+Processing scenario: coexistence_danger
+Created 107 windows from 1625 samples
+Extracted 224 features per window
+
+Processing scenario: collaboration
+Created 188 windows from 2839 samples
+Extracted 224 features per window
+
+Processing scenario: collaboration_danger
+Created 147 windows from 2229 samples
+Extracted 224 features per window
+
+Processing scenario: handover
+Created 108 windows from 1636 samples
+Extracted 224 features per window
+
+Processing scenario: handover_danger
+Created 95 windows from 1450 samples
+Extracted 224 features per window
+
+=== Final Dataset ===
+Total windows: 780
+Total features: 224
+Label distribution:
+  Class 0: 490 (62.82%)
+  Class 1: 151 (19.36%)
+  Class 2: 139 (17.82%)
+
+STEP 3: Preprocessing and Data Splitting
+	Final feature count: 221
+
+=== Scenario-Based Data Splits ===
+Train scenarios: ['coexistence', 'coexistence_danger', 'collaboration', 'handover']
+Val scenarios:   ['collaboration_danger']
+Test scenarios:  ['handover_danger']
+
+Split sizes:
+Train: 538 samples (69.0%)
+Val:   147 samples (18.8%)
+Test:  95 samples (12.2%)
+
+Train class distribution (from ['coexistence', 'coexistence_danger', 'collaboration', 'handover']):
+  Class 0: 335 (62.27%)
+  Class 1: 110 (20.45%)
+  Class 2: 93 (17.29%)
+
+Val class distribution (from ['collaboration_danger']):
+  Class 0: 97 (65.99%)
+  Class 1: 23 (15.65%)
+  Class 2: 27 (18.37%)
+
+Test class distribution (from ['handover_danger']):
+  Class 0: 58 (61.05%)
+  Class 1: 18 (18.95%)
+  Class 2: 19 (20.00%)
+
+
+==================================================RANDOM FOREST
+=== Controlled Oversampling ===
+Original class distribution:
+  Safe (label=0): 335 samples (62.27%)
+  Warning (label=1): 110 samples (20.45%)
+  Critical (label=2): 93 samples (17.29%)
+
+Warning: 110 → 220 samples (2× replication)
+Critical: 93 → 186 samples (2× replication)
+
+Resampled class distribution:
+  Safe (label=0): 335 samples (45.21%)
+  Warning (label=1): 220 samples (29.69%)
+  Critical (label=2): 186 samples (25.10%)
+
+Total samples: 538 → 741 (+203 from oversampling)
+
+=== Physics-Aware Data Augmentation ===
+Original samples: 741
+Augmentation factor: 30.0%
+Time jittering (velocities): ±5.0%
+Distance perturbation: ±3.0%
+
+Identified 63 velocity features
+Identified 99 distance features
+
+Augmented samples created: 222
+Total samples after augmentation: 963
+
+Class distribution after augmentation:
+  Safe (label=0): 434 samples (45.07%)
+  Warning (label=1): 295 samples (30.63%)
+  Critical (label=2): 234 samples (24.30%)
+
+Fitted scaler on 963 samples
+
+Using asymmetric safety-focused class weights:
+  Strategy: Heavily penalize missing dangerous situations
+  Safe (class 0): 0.74 (base: 0.74 × 1.0)
+  Warning (class 1): 2.18 (base: 1.09 × 2.0)
+  Critical (class 2): 5.49 (base: 1.37 × 4.0)

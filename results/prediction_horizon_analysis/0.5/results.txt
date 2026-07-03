@@ -1,0 +1,167 @@
+Training completed!
+Best epoch: 9
+Best val loss: 0.4943
+Best val acc: 72.26%
+Training history saved to results/tcn_training_history.npz
+
+================================================================================
+STEP 7: Evaluating on Test Set
+================================================================================
+
+============================================================
+  Evaluation Results - Test Set
+============================================================
+
+Overall Accuracy: 0.8000
+
+------------------------------------------------------------
+Classification Report:
+------------------------------------------------------------
+              precision    recall  f1-score   support
+
+        Safe       0.92      0.73      0.81        48
+     Warning       0.52      0.78      0.62        18
+    Critical       0.95      1.00      0.97        19
+
+    accuracy                           0.80        85
+   macro avg       0.80      0.84      0.80        85
+weighted avg       0.84      0.80      0.81        85
+
+
+Weighted F1 Score: 0.8092
+Macro F1 Score: 0.8035
+
+------------------------------------------------------------
+Miss Rates (False Negative Rate):
+------------------------------------------------------------
+Safe        : 0.2708 (27.08%)
+Warning     : 0.2222 (22.22%)
+Critical    : 0.0000 (0.00%)
+
+================================================================================
+Test Set Results
+================================================================================
+
+Overall Accuracy: 0.8092
+
+Classification Report:
+              precision    recall  f1-score  support
+Safe           0.921053  0.729167  0.813953     48.0
+Warning        0.518519  0.777778  0.622222     18.0
+Critical       0.950000  1.000000  0.974359     19.0
+accuracy       0.800000  0.800000  0.800000      0.8
+macro avg      0.796524  0.835648  0.803512     85.0
+weighted avg   0.842281  0.800000  0.809207     85.0
+Saved confusion matrix to results/figures/tcn_confusion_matrix.png
+Saved confusion matrix to results/figures/tcn_confusion_matrix_normalized.png
+
+================================================================================
+STEP 8: Model Interpretability Analysis
+================================================================================
+
+Analyzing 223 features across test set...
+
+----------------------------------------------------------------------
+1. Computing Overall Feature Importance
+----------------------------------------------------------------------
+
+Computing feature importance across 85 samples...
+
+Top 20 Most Important Features (TCN):
+Rank   Feature                                  Importance  
+----------------------------------------------------------------------
+1      ext_force_z_mean                         0.033599    
+2      ext_force_magnitude_mean                 0.031083    
+3      min_distance_final                       0.030613    
+4      ext_force_z_abs_max                      0.030451    
+5      ee_pos_x_mean                            0.030342    
+6      dist_right_hand_final                    0.030331    
+7      head_rot_x_range                         0.030000    
+8      dist_right_hand_max                      0.029914    
+9      ext_force_x_std                          0.029801    
+10     ext_force_magnitude_max                  0.029742    
+11     ee_pos_y_mean                            0.028811    
+12     ext_force_x_abs_max                      0.028579    
+13     head_rot_x_max                           0.028482    
+14     min_distance_max                         0.027674    
+15     dist_right_hand_mean                     0.026960    
+16     torso_to_base_distance_mean              0.025126    
+17     dist_right_hand_min                      0.024860    
+18     min_distance_mean                        0.024710    
+19     torso_to_base_distance_final             0.024342    
+20     head_rot_x_std                           0.024181    
+Saved feature importance plot to results/figures/tcn_feature_importance.png
+
+Feature importance plot saved to: results/figures/tcn_feature_importance.png
+
+----------------------------------------------------------------------
+2. Computing Per-Class Feature Importance
+----------------------------------------------------------------------
+
+Computing per-class feature importance across 85 samples...
+  Safe: 48 samples
+  Warning: 18 samples
+  Critical: 19 samples
+
+Top 10 Features for Safe Class:
+Rank   Feature                                  Importance  
+----------------------------------------------------------------------
+1      ext_force_z_mean                         0.050905    
+2      min_distance_final                       0.048679    
+3      ext_force_magnitude_mean                 0.048454    
+4      ee_pos_x_mean                            0.047476    
+5      head_rot_x_range                         0.047095    
+6      dist_right_hand_final                    0.046428    
+7      dist_right_hand_max                      0.046298    
+8      ee_pos_y_mean                            0.046278    
+9      ext_force_magnitude_max                  0.045757    
+10     ext_force_x_abs_max                      0.045630    
+
+Top 10 Features for Warning Class:
+Rank   Feature                                  Importance  
+----------------------------------------------------------------------
+1      is_approaching                           0.017854    
+2      ee_vel_linear_y_mean                     0.012531    
+3      ee_vel_linear_y_max                      0.011727    
+4      max_joint_vel_mean                       0.010784    
+5      ext_force_z_abs_max                      0.010084    
+6      ext_force_z_mean                         0.009901    
+7      ee_vel_magnitude_mean                    0.009571    
+8      ext_force_magnitude_mean                 0.009084    
+9      ext_force_magnitude_max                  0.009073    
+10     ext_force_z_max                          0.008228    
+
+Top 10 Features for Critical Class:
+Rank   Feature                                  Importance  
+----------------------------------------------------------------------
+1      head_rot_x_max                           0.026140    
+2      ee_vel_linear_y_mean                     0.023940    
+3      ext_force_z_mean                         0.023797    
+4      ext_force_x_std                          0.023356    
+5      head_rot_x_range                         0.020576    
+6      ee_pos_x_mean                            0.020166    
+7      dist_right_hand_final                    0.018813    
+8      head_rot_x_mean                          0.018463    
+9      ee_vel_angular_y_mean                    0.018418    
+10     ext_force_z_abs_max                      0.018380    
+Saved per-class feature importance plot to results/figures/tcn_per_class_importance.png
+
+Per-class importance plot saved to: results/figures/tcn_per_class_importance.png
+
+----------------------------------------------------------------------
+3. Analyzing Temporal Attention Patterns
+----------------------------------------------------------------------
+
+Temporal attention plot saved to: results/figures/tcn_temporal_attention.png
+
+Temporal Importance (most recent to oldest):
+  t (current)    : 0.010508
+  t-1            : 0.010257
+  t-2            : 0.011217
+  t-3            : 0.011123
+  t-4            : 0.011330
+  t-5            : 0.011300
+  t-6            : 0.011246
+  t-7            : 0.011381
+  t-8            : 0.010903
+  t-9            : 0.011026

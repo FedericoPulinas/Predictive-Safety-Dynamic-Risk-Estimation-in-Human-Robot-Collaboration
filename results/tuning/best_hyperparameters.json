@@ -1,0 +1,19 @@
+{
+  "n_channels": 16,
+  "kernel_size": 3,
+  "num_levels": 5,
+  "dropout": 0.5,
+  "learning_rate": 0.006949101976364424,
+  "batch_size": 16,
+  "weight_decay": 0.0001754568341656932,
+  "safe_amult": 2.3,
+  "warn_amult": 1.5,
+  "crit_amult": 3.0,
+  "augment_data": false,
+  "_metadata": {
+    "n_folds": 5,
+    "best_score": 0.6838399976971952,
+    "best_accuracy": 0.6459268027208583,
+    "best_critical_recall": 0.985909090909091
+  }
+}
